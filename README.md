@@ -22,13 +22,15 @@ e tem como saída:
 }
 ```
 
-Pode-se esperar 3 saídas para determinado texto:
+Pode-se esperar a seguinte saída para determinado texto:
 
 ```bash
 {
-   0: "Positivo",
-   1: "Negativo",
-   2: "Neutro / Não se aplica"
+  "percentages": {
+    "Positivo": 0.07,
+    "Negativo": 0.01,
+    "Neutro / Não se aplica": 99.91
+  }
 }
 ```
 
@@ -65,3 +67,4 @@ http://127.0.0.1:8000/docs
 SANTOS, Lucas L.; BIANCHI, Reinaldo A. C.; COSTA, Anna H. R.
 FinBERT-PT-BR: Análise de Sentimentos de Textos em Português do Mercado Financeiro.
 Anais do II Brazilian Workshop on Artificial Intelligence in Finance, 2023, p. 144–155.
+
