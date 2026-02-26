@@ -5,8 +5,9 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 import torch
+from torch.nn import functional
 
-app = FastAPI()
+app = FastAPI() 
 
 MODEL_PATH = "./Model"
 
@@ -29,6 +30,7 @@ def predict_sentiment(input_data: TextInput):
     with torch.no_grad():
         outputs = model(**inputs)
         logits = outputs.logits
+        probabilities = functional.softmax(logits, dim = 1)
         prediction = torch.argmax(logits, dim=1).item()
 
     labels = {
@@ -37,7 +39,12 @@ def predict_sentiment(input_data: TextInput):
         2: "Neutro / Não se aplica"
     }
 
-    return {"sentiment": labels[prediction]}
+    percentages = {
+        labels[i]: round(probabilities[0][i].item() * 100, 2)
+        for i in range(len(labels))
+    }
+
+    return {"percentages": percentages}
 
 
 
