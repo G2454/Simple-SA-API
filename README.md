@@ -172,13 +172,12 @@ Na raiz do projeto, crie uma pasta "Model" e nela coloque os arquivos extraidos 
 Após instalar todas as dependências, rode o seguinte comando: 
 
 ```bash
-python -m uvicorn src.server:app --reload
-
+python -m uvicorn src.server:app --reload --host 0.0.0.0 --port 8001
 ```
 e entre na seguinte URL para ter acesso ao Swagger da aplicação: 
 
 ```bash
-http://127.0.0.1:8000/docs
+http://127.0.0.1:8001/docs
 
 ```
 É possível testar por meio de aplicações que fazem requisições como o Postman ou Insomnia.
